@@ -1,0 +1,37 @@
+# Build & CMake generated directories
+build/
+build-*/
+out/
+CMakeUserPresets.json
+compile_commands.json
+
+# Compiled binaries, objects & debug symbols
+*.obj
+*.o
+*.pdb
+*.ilk
+*.idb
+*.exp
+*.lib
+*.a
+*.dll
+*.so
+*.dylib
+*.exe
+
+# Profiler traces & temporary logs
+*.qtd
+*.log
+*.tmp
+
+# IDE, OS & Python caches
+.vs/
+.vscode/
+.idea/
+.cache/
+*.user
+*.user.*
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
