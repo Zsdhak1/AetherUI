@@ -23,6 +23,7 @@ class AETHER_UI_EXPORT WindowChrome : public QObject
 
 public:
     explicit WindowChrome(QObject* parent = nullptr);
+    ~WindowChrome() override;
 
     QQuickWindow* targetWindow() const noexcept { return m_targetWindow.data(); }
     void setTargetWindow(QQuickWindow* window);
@@ -48,6 +49,9 @@ public:
     Q_INVOKABLE void closeWindow();
     Q_INVOKABLE void applyThemeColorScheme(bool dark);
 
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
+
 Q_SIGNALS:
     void targetWindowChanged();
     void framelessChanged();
@@ -58,10 +62,15 @@ Q_SIGNALS:
 private:
     void applyWindowFrameless();
     void applyNativeBackdrop();
+    void syncNativeChrome();
+    void unregisterNativeChrome();
 
     QPointer<QQuickWindow> m_targetWindow;
+    QMetaObject::Connection m_visibleConn;
+    quintptr m_registeredHwnd = 0;
     bool m_frameless = true;
     bool m_syncColorScheme = true;
+    bool m_lastDark = false;
     int m_backdrop = 0;
     int m_titleBarHeight = 38;
 };

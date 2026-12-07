@@ -478,6 +478,15 @@ Item {
             tc.verify(testWin.titleBarItem !== null)
             tc.verify(testWin.overlayHost !== null)
             tc.verify(testWin.overlayHost.toastManager !== null)
+
+            const maxBtn = tc.findChild(testWin.titleBarItem, "titleBarMaximizeButton")
+            tc.verify(maxBtn !== null)
+            tc.compare(maxBtn.glyphKind, "maximize")
+
+            tc.verify(tc.findChild(testWin, "windowResizeTopLeft") !== null)
+            tc.verify(tc.findChild(testWin, "windowResizeTopRight") !== null)
+            tc.verify(tc.findChild(testWin, "windowResizeBottomLeft") !== null)
+            tc.verify(tc.findChild(testWin, "windowResizeBottomRight") !== null)
         }
 
         function test_p0_enhancements_menu_text_combo_datatable() {

@@ -122,7 +122,7 @@ T.ApplicationWindow {
         }
     }
 
-    // Thin frameless resize edges on Overlay.overlay
+    // 8-direction frameless resize handles on Overlay.overlay (4 edges + 4 diagonal corners)
     Item {
         id: resizeEdgesHost
         parent: win.T.Overlay.overlay
@@ -130,14 +130,16 @@ T.ApplicationWindow {
         z: AU.OverlayZ.Tooltip + 1
         visible: win.frameless && win.visibility === Window.Windowed && !AU.Theme.touchActive && !winLayout.isCompact
 
-        readonly property int _edgeThickness: 4
+        readonly property int _edgeThickness: 5
+        readonly property int _cornerSize: 10
+        readonly property int _topRightCorner: 5
 
         MouseArea {
             anchors.left: resizeEdgesHost.left
             anchors.top: resizeEdgesHost.top
             anchors.bottom: resizeEdgesHost.bottom
-            anchors.topMargin: resizeEdgesHost._edgeThickness
-            anchors.bottomMargin: resizeEdgesHost._edgeThickness
+            anchors.topMargin: resizeEdgesHost._cornerSize
+            anchors.bottomMargin: resizeEdgesHost._cornerSize
             width: resizeEdgesHost._edgeThickness
             cursorShape: Qt.SizeHorCursor
             acceptedButtons: Qt.LeftButton
@@ -151,8 +153,8 @@ T.ApplicationWindow {
             anchors.right: resizeEdgesHost.right
             anchors.top: resizeEdgesHost.top
             anchors.bottom: resizeEdgesHost.bottom
-            anchors.topMargin: resizeEdgesHost._edgeThickness
-            anchors.bottomMargin: resizeEdgesHost._edgeThickness
+            anchors.topMargin: resizeEdgesHost._topRightCorner
+            anchors.bottomMargin: resizeEdgesHost._cornerSize
             width: resizeEdgesHost._edgeThickness
             cursorShape: Qt.SizeHorCursor
             acceptedButtons: Qt.LeftButton
@@ -166,8 +168,8 @@ T.ApplicationWindow {
             anchors.left: resizeEdgesHost.left
             anchors.right: resizeEdgesHost.right
             anchors.top: resizeEdgesHost.top
-            anchors.leftMargin: resizeEdgesHost._edgeThickness
-            anchors.rightMargin: resizeEdgesHost._edgeThickness
+            anchors.leftMargin: resizeEdgesHost._cornerSize
+            anchors.rightMargin: resizeEdgesHost._topRightCorner
             height: 3
             cursorShape: Qt.SizeVerCursor
             acceptedButtons: Qt.LeftButton
@@ -181,14 +183,70 @@ T.ApplicationWindow {
             anchors.left: resizeEdgesHost.left
             anchors.right: resizeEdgesHost.right
             anchors.bottom: resizeEdgesHost.bottom
-            anchors.leftMargin: resizeEdgesHost._edgeThickness
-            anchors.rightMargin: resizeEdgesHost._edgeThickness
+            anchors.leftMargin: resizeEdgesHost._cornerSize
+            anchors.rightMargin: resizeEdgesHost._cornerSize
             height: resizeEdgesHost._edgeThickness
             cursorShape: Qt.SizeVerCursor
             acceptedButtons: Qt.LeftButton
             onPressed: (mouse) => {
                 mouse.accepted = true
                 windowChrome.startResize(Qt.BottomEdge)
+            }
+        }
+
+        MouseArea {
+            objectName: "windowResizeTopLeft"
+            anchors.left: resizeEdgesHost.left
+            anchors.top: resizeEdgesHost.top
+            width: resizeEdgesHost._cornerSize
+            height: resizeEdgesHost._cornerSize
+            cursorShape: Qt.SizeFDiagCursor
+            acceptedButtons: Qt.LeftButton
+            onPressed: (mouse) => {
+                mouse.accepted = true
+                windowChrome.startResize(Qt.TopEdge | Qt.LeftEdge)
+            }
+        }
+
+        MouseArea {
+            objectName: "windowResizeTopRight"
+            anchors.right: resizeEdgesHost.right
+            anchors.top: resizeEdgesHost.top
+            width: resizeEdgesHost._topRightCorner
+            height: resizeEdgesHost._topRightCorner
+            cursorShape: Qt.SizeBDiagCursor
+            acceptedButtons: Qt.LeftButton
+            onPressed: (mouse) => {
+                mouse.accepted = true
+                windowChrome.startResize(Qt.TopEdge | Qt.RightEdge)
+            }
+        }
+
+        MouseArea {
+            objectName: "windowResizeBottomLeft"
+            anchors.left: resizeEdgesHost.left
+            anchors.bottom: resizeEdgesHost.bottom
+            width: resizeEdgesHost._cornerSize
+            height: resizeEdgesHost._cornerSize
+            cursorShape: Qt.SizeBDiagCursor
+            acceptedButtons: Qt.LeftButton
+            onPressed: (mouse) => {
+                mouse.accepted = true
+                windowChrome.startResize(Qt.BottomEdge | Qt.LeftEdge)
+            }
+        }
+
+        MouseArea {
+            objectName: "windowResizeBottomRight"
+            anchors.right: resizeEdgesHost.right
+            anchors.bottom: resizeEdgesHost.bottom
+            width: resizeEdgesHost._cornerSize
+            height: resizeEdgesHost._cornerSize
+            cursorShape: Qt.SizeFDiagCursor
+            acceptedButtons: Qt.LeftButton
+            onPressed: (mouse) => {
+                mouse.accepted = true
+                windowChrome.startResize(Qt.BottomEdge | Qt.RightEdge)
             }
         }
     }

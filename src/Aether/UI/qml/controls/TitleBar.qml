@@ -60,13 +60,25 @@ T.Control {
         id: sysBtn
 
         property int iconName: AU.IconName.None
+        property string glyphKind: ""
         property bool destructive: false
         readonly property bool springRunning: pressSpring.running
+
+        readonly property color _glyphColor: {
+            if (sysBtn.destructive) {
+                if (sysBtn.hovered || sysBtn.down)
+                    return "#FFFFFF"
+                return control.AU.ThemeScope.colors.onSurfaceVariant
+            }
+            return sysBtn.hovered
+                ? control.AU.ThemeScope.colors.onSurface
+                : control.AU.ThemeScope.colors.onSurfaceVariant
+        }
 
         hoverEnabled: true
         focusPolicy: Qt.NoFocus
         padding: 0
-        implicitWidth: 38
+        implicitWidth: 46
         implicitHeight: 30
 
         AU.SpringBehavior {
@@ -89,12 +101,8 @@ T.Control {
                 id: dangerFill
                 anchors.fill: btnBgHost
                 visible: sysBtn.destructive
-                color: control.AU.ThemeScope.colors.danger
-                opacity: sysBtn.down
-                    ? 0.88
-                    : (sysBtn.hovered
-                        ? (control.AU.ThemeScope.effectiveDark ? 0.28 : 0.16)
-                        : 0.0)
+                color: "#C42B1C"
+                opacity: sysBtn.down ? 0.85 : (sysBtn.hovered ? 1.0 : 0.0)
 
                 Behavior on opacity {
                     enabled: !AU.Theme.reduceMotion
@@ -111,26 +119,96 @@ T.Control {
         }
 
         contentItem: Item {
-            AU.Icon {
-                anchors.centerIn: parent
-                name: sysBtn.iconName
-                size: 16
+            id: glyphHost
+
+            Item {
+                anchors.centerIn: glyphHost
+                width: 10
+                height: 10
                 scale: pressSpring.value
-                color: {
-                    if (sysBtn.destructive) {
-                        if (sysBtn.down)
-                            return control.AU.ThemeScope.colors.onDanger
-                        if (sysBtn.hovered)
-                            return control.AU.ThemeScope.colors.danger
-                    }
-                    return sysBtn.hovered
-                        ? control.AU.ThemeScope.colors.onSurface
-                        : control.AU.ThemeScope.colors.onSurfaceVariant
+
+                Rectangle {
+                    visible: sysBtn.glyphKind === "minimize"
+                    anchors.centerIn: parent
+                    width: 10
+                    height: 1
+                    radius: 0.5
+                    color: sysBtn._glyphColor
                 }
 
-                Behavior on color {
-                    enabled: !AU.Theme.reduceMotion
-                    ColorAnimation { duration: 110; easing.type: Easing.OutCubic }
+                Rectangle {
+                    visible: sysBtn.glyphKind === "maximize"
+                    anchors.centerIn: parent
+                    width: 10
+                    height: 10
+                    radius: 1.5
+                    color: "transparent"
+                    border.width: 1
+                    border.color: sysBtn._glyphColor
+                    antialiasing: true
+                }
+
+                Item {
+                    visible: sysBtn.glyphKind === "restore"
+                    anchors.centerIn: parent
+                    width: 10
+                    height: 10
+
+                    Item {
+                        x: 2
+                        y: 0
+                        width: 8
+                        height: 2
+                        clip: true
+                        Rectangle {
+                            width: 8
+                            height: 8
+                            radius: 1.5
+                            color: "transparent"
+                            border.width: 1
+                            border.color: sysBtn._glyphColor
+                            antialiasing: true
+                        }
+                    }
+
+                    Item {
+                        x: 8
+                        y: 2
+                        width: 2
+                        height: 6
+                        clip: true
+                        Rectangle {
+                            x: -6
+                            y: -2
+                            width: 8
+                            height: 8
+                            radius: 1.5
+                            color: "transparent"
+                            border.width: 1
+                            border.color: sysBtn._glyphColor
+                            antialiasing: true
+                        }
+                    }
+
+                    Rectangle {
+                        x: 0
+                        y: 2
+                        width: 8
+                        height: 8
+                        radius: 1.5
+                        color: "transparent"
+                        border.width: 1
+                        border.color: sysBtn._glyphColor
+                        antialiasing: true
+                    }
+                }
+
+                AU.Icon {
+                    visible: sysBtn.glyphKind === "close" || sysBtn.glyphKind === ""
+                    anchors.centerIn: parent
+                    name: sysBtn.glyphKind === "close" ? AU.IconName.Close : sysBtn.iconName
+                    size: 15
+                    color: sysBtn._glyphColor
                 }
             }
         }
@@ -268,8 +346,9 @@ T.Control {
                 SystemChromeButton {
                     id: minBtn
                     objectName: "titleBarMinimizeButton"
-                    Layout.preferredWidth: 38
+                    Layout.preferredWidth: 46
                     Layout.fillHeight: true
+                    glyphKind: "minimize"
                     iconName: AU.IconName.Minimize
                     Accessible.name: "Minimize"
                     onClicked: {
@@ -281,8 +360,9 @@ T.Control {
                 SystemChromeButton {
                     id: maxBtn
                     objectName: "titleBarMaximizeButton"
-                    Layout.preferredWidth: 38
+                    Layout.preferredWidth: 46
                     Layout.fillHeight: true
+                    glyphKind: control._isMaximized ? "restore" : "maximize"
                     iconName: control._isMaximized ? AU.IconName.FullscreenExit : AU.IconName.Fullscreen
                     Accessible.name: control._isMaximized ? "Restore" : "Maximize"
                     onClicked: {
@@ -294,8 +374,9 @@ T.Control {
                 SystemChromeButton {
                     id: closeBtn
                     objectName: "titleBarCloseButton"
-                    Layout.preferredWidth: 40
+                    Layout.preferredWidth: 46
                     Layout.fillHeight: true
+                    glyphKind: "close"
                     iconName: AU.IconName.Close
                     destructive: true
                     Accessible.name: "Close"
