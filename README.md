@@ -4,6 +4,18 @@
 
 AetherUI (`QML URI: Aether.UI`, `CMake target: AetherUI::AetherUI`, version `0.1.0`) 是一套面向现代桌面与工业控制软件的独立可复用 Qt Quick / QML 组件库。全库坚持 **100% Qt Public API**（零私有头文件、零外部 `QtQuick.Controls` 主题依赖），在 MSVC Release 下同时通过 **STATIC** 与 **SHARED** 构建与外部消费者集成验证。
 
+## 界面预览（Gallery 展厅）
+
+> 以下均为 Windows 11 实机 **D3D11 RHI 硬件渲染** 真实截屏与动效录制。
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/gallery-hero-dark.png" width="300" alt="AetherGallery Dark Mode"><br><sub><b>Dark · Actions 展厅</b></sub></td>
+    <td align="center" width="33%"><img src="docs/assets/gallery-hero-light.png" width="300" alt="AetherGallery Light Mode"><br><sub><b>Light · Selection 展厅</b></sub></td>
+    <td align="center" width="33%"><img src="docs/assets/gallery-hero-theme-drawer.png" width="300" alt="Theme Studio Drawer"><br><sub><b>Theme & Motion Studio 抽屉</b></sub></td>
+  </tr>
+</table>
+
 ---
 
 ## 核心特性
@@ -20,8 +32,10 @@ AetherUI (`QML URI: Aether.UI`, `CMake target: AetherUI::AetherUI`, version `0.1
   - 在 `offscreen` / `software` 后端或 `AU.Theme.simulateSoftwareFallback` 下自动切换至 C++ `QPainter` / `Aether.UI.Impl` 软件回退路径。
 - **零构建摩擦离线资产**
   - 仓库直接提交精简双态 Material Symbols Rounded 图标子集字体（150 个精选双态图标，Outline 29 KB + Filled 43 KB）、极小平铺纹理及预烘焙 `.qsb` 着色器，消费者接入无需安装 Python / FontTools / `qsb`。
+- **Windows 11 原生无边框窗口集成**
+  - `AU.Window` / `AU.TitleBar` / `AU.WindowChrome` 原生处理 Win32 `WM_NCCALCSIZE` 与 8 向 `WM_NCHITTEST`（支持四角斜向拖拽缩放与 Aero Snap），激活 `DWMWA_WINDOW_CORNER_PREFERENCE` 原生圆角与投影，并内置 46 px Win11 矢量标题栏三键及悬停实红 `#C42B1C` 关闭态。
 - **高 AOT 编译率与零警告质量门禁**
-  - 全库 **86 个公共 `Aether.UI` QML 组件（7 核心原语 + 79 交互控件）+ 1 个内部 `Aether.UI.Impl` 组件 + 25 个 C++ 模块头文件**，`all_aotstats` 达到 **8,665 / 8,887 (97.5%)**，`AetherUILib_qmllint` 退出码 0，单元测试 `QTest::failOnWarning()` 零警告通过。
+  - 全库 **86 个公共 `Aether.UI` QML 组件（7 核心原语 + 79 交互控件）+ 1 个内部 `Aether.UI.Impl` 组件 + 25 个 C++ 模块头文件**，`all_aotstats` 达到 **8,709 / 8,931 (97.51%)**，`AetherUILib_qmllint` 退出码 0，单元测试 `QTest::failOnWarning()` 零警告通过。
 
 ---
 
@@ -197,13 +211,214 @@ Window {
 
 ## 质量验证矩阵
 
-- **QML 编译统计 (`all_aotstats`)**：`8,665 / 8,887`（**97.5%**）
+- **QML 编译统计 (`all_aotstats`)**：`8,709 / 8,931`（**97.51%**）
 - **QML 静态检查 (`AetherUILib_qmllint`)**：退出码 `0`（零错误）
 - **Qt Private API 审计**：**0** 个 `*Private` 头文件引用，**0** 个内部 `QtQuick.Controls` 样式导入
 - **单元测试（STATIC & SHARED 双版本）**：
   - `tst_aether_core`：**20 passed, 0 failed, 0 skipped**（WCAG AA/AAA 全色板校验、Spring 物理一致性、视口门控、`trimMemory`、字体图标注册）
   - `tst_aether_qml`：**128 passed, 0 failed, 0 skipped**（开启 `QTest::failOnWarning()` 零警告通过）
 - **高分屏与渲染后端**：Windows 实机 D3D11 RHI 与 150% 分数倍缩放及软件回退路径全数截屏实检通过（`CAPTURE_DONE warnings=0`）
+
+---
+
+## 全量组件视觉图鉴（86 个公开组件 · 61 动效 GIF + 25 静图 PNG）
+
+> 全数由 D3D11 RHI 硬件管线逐组件独立实拍生成；标有 `动效 GIF` 的卡片展示真实弹簧交互、渐变遮罩或 GPU 着色器动画。
+
+### 1. Foundations 基础原语（7）
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/Text.png" width="260" alt="AU.Text"><br><b><code>AU.Text</code></b><br><sub>MD3 排版阶梯、<code>tnum</code> 等宽数字与可拷贝文本</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Icon.png" width="260" alt="AU.Icon"><br><b><code>AU.Icon</code></b><br><sub>150 个 Outline / Filled 双态 Material 图标字体与 SVG 混合渲染</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/StateLayer.gif" width="260" alt="AU.StateLayer"><br><b><code>AU.StateLayer</code></b> · <sub>动效 GIF</sub><br><sub>桌面级悬停 / 按压 / 拖拽 / 选中微透明状态层</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/FocusRing.gif" width="260" alt="AU.FocusRing"><br><b><code>AU.FocusRing</code></b> · <sub>动效 GIF</sub><br><sub>仅在键盘导航 <code>visualFocus</code> 下激活的双层外焦点环</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ElevationShadow.png" width="260" alt="AU.ElevationShadow"><br><b><code>AU.ElevationShadow</code></b><br><sub>单通道 GPU 解析 SDF 双层圆角阴影（0~4 级）+ 软件回退</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ExpressiveShape.gif" width="260" alt="AU.ExpressiveShape"><br><b><code>AU.ExpressiveShape</code></b> · <sub>动效 GIF</sub><br><sub>GPU SDF 异形轮廓实时平滑变形、旋转与外发光</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/TouchHitArea.png" width="260" alt="AU.TouchHitArea"><br><b><code>AU.TouchHitArea</code></b><br><sub>隐形扩大触控命中热区辅助器（含调试外框示意）</sub></td>
+    <td width="33%"></td>
+    <td width="33%"></td>
+  </tr>
+</table>
+
+### 2. Actions 操作与触发（9）
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/Button.gif" width="260" alt="AU.Button"><br><b><code>AU.Button</code></b> · <sub>动效 GIF</sub><br><sub>5 种变体 × 6 种语义色 × 3 档尺寸，按压微缩放与 <code>loading</code> 态</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ExpressiveButton.gif" width="260" alt="AU.ExpressiveButton"><br><b><code>AU.ExpressiveButton</code></b> · <sub>动效 GIF</sub><br><sub>激活态 SDF 形状变形、磁性悬停、旋转与发光脉冲按钮</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/IconButton.gif" width="260" alt="AU.IconButton"><br><b><code>AU.IconButton</code></b> · <sub>动效 GIF</sub><br><sub>方形/圆形紧凑图标按钮，支持选中填充切换与角标</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/SplitButton.gif" width="260" alt="AU.SplitButton"><br><b><code>AU.SplitButton</code></b> · <sub>动效 GIF</sub><br><sub>主动作与下拉菜单二合一拆分按钮（自动对齐弹出菜单）</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Fab.gif" width="260" alt="AU.Fab"><br><b><code>AU.Fab</code></b> · <sub>动效 GIF</sub><br><sub>Small / Standard / Large 悬浮操作按钮与弹性按压</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ExtendedFab.gif" width="260" alt="AU.ExtendedFab"><br><b><code>AU.ExtendedFab</code></b> · <sub>动效 GIF</sub><br><sub>带文本标签的扩展 FAB，支持弹簧展开/折叠切换</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/FabMenu.gif" width="260" alt="AU.FabMenu"><br><b><code>AU.FabMenu</code></b> · <sub>动效 GIF</sub><br><sub>交错弹簧扇形展开的多动作 Speed-Dial 悬浮菜单</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/SegmentedControl.gif" width="260" alt="AU.SegmentedControl"><br><b><code>AU.SegmentedControl</code></b> · <sub>动效 GIF</sub><br><sub>Apple HIG 弹簧滑动药丸分段选择器，支持图标与键盘导航</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ToolBar.png" width="260" alt="AU.ToolBar"><br><b><code>AU.ToolBar</code></b><br><sub>带边框桌面工具栏，窄宽下自动收纳溢出项至 <code>...</code> 菜单</sub></td>
+  </tr>
+</table>
+
+### 3. Communication 通信与反馈（9）
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/Badge.gif" width="260" alt="AU.Badge"><br><b><code>AU.Badge</code></b> · <sub>动效 GIF</sub><br><sub>红点脉冲、文本徽章与 <code>maxCount</code> 溢出的弹簧计数角标</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/BusyIndicator.gif" width="260" alt="AU.BusyIndicator"><br><b><code>AU.BusyIndicator</code></b> · <sub>动效 GIF</sub><br><sub>GPU SDF 平滑圆环、波浪轨迹与异形变形加载指示器</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/InlineAlert.png" width="260" alt="AU.InlineAlert"><br><b><code>AU.InlineAlert</code></b><br><sub>贴合 WCAG 对比度的页内信息 / 成功 / 警告 / 危险提示条</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/Popconfirm.gif" width="260" alt="AU.Popconfirm"><br><b><code>AU.Popconfirm</code></b> · <sub>动效 GIF</sub><br><sub>带箭头气泡二次确认浮层，支持危险动作与异步确认加载</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ProgressBar.gif" width="260" alt="AU.ProgressBar"><br><b><code>AU.ProgressBar</code></b> · <sub>动效 GIF</sub><br><sub>单通道 SDF 确定进度、Expressive 波浪条与不确定穿梭条</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Skeleton.gif" width="260" alt="AU.Skeleton"><br><b><code>AU.Skeleton</code></b> · <sub>动效 GIF</sub><br><sub>文本行 / 矩形 / 头像骨架屏与高光扫掠动画</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/ToastBanner.png" width="260" alt="AU.ToastBanner"><br><b><code>AU.ToastBanner</code></b><br><sub>状态横幅通知，支持快捷操作按钮与一键关闭</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ToastManager.gif" width="260" alt="AU.ToastManager"><br><b><code>AU.ToastManager</code></b> · <sub>动效 GIF</sub><br><sub>多条堆栈排队、弹簧滑入/挤位与自动消失的全局 Toast 管理器</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Tooltip.gif" width="260" alt="AU.Tooltip"><br><b><code>AU.Tooltip</code></b> · <sub>动效 GIF</sub><br><sub>高对比反色悬浮提示框，内置键帽快捷键角标展示</sub></td>
+  </tr>
+</table>
+
+### 4. Containment 容器、布局与浮层（25）
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/Window.png" width="260" alt="AU.Window"><br><b><code>AU.Window</code></b><br><sub>托管无边框窗口容器：Win11 原生圆角、8 向缩放与主题极性同步</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/TitleBar.gif" width="260" alt="AU.TitleBar"><br><b><code>AU.TitleBar</code></b> · <sub>动效 GIF</sub><br><sub>46 px Win11 矢量标题栏按钮（<code>─</code> / <code>▢</code> / <code>❐</code> / <code>#C42B1C</code> 红悬停 <code>×</code>）</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Card.png" width="260" alt="AU.Card"><br><b><code>AU.Card</code></b><br><sub>Elevated / Filled / Outlined 分层卡片，支持交互选中角标</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/Divider.png" width="260" alt="AU.Divider"><br><b><code>AU.Divider</code></b><br><sub>精确 1 物理像素 <code>hairline</code> 分割线：实线、虚线、缩进与带标头模式</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Expander.gif" width="260" alt="AU.Expander"><br><b><code>AU.Expander</code></b> · <sub>动效 GIF</sub><br><sub>弹簧高度裁剪展开/折叠容器，附带旋转箭头指示器</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Accordion.gif" width="260" alt="AU.Accordion"><br><b><code>AU.Accordion</code></b> · <sub>动效 GIF</sub><br><sub>支持互斥手风琴折叠组的多个 <code>AU.Expander</code> 协同布局</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/SettingGroup.png" width="260" alt="AU.SettingGroup"><br><b><code>AU.SettingGroup</code></b><br><sub>桌面设置分组卡片容器，内聚统一样式的滑动悬停高亮</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/SettingRow.png" width="260" alt="AU.SettingRow"><br><b><code>AU.SettingRow</code></b><br><sub>标准化设置项行：图标、标题、副标题、徽章与右侧自定义控件插槽</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ListItem.png" width="260" alt="AU.ListItem"><br><b><code>AU.ListItem</code></b><br><sub>全能列表行委托：前置双态图标、副标题、徽章、分隔线与选中态</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/SwipeListItem.gif" width="260" alt="AU.SwipeListItem"><br><b><code>AU.SwipeListItem</code></b> · <sub>动效 GIF</sub><br><sub>支持左右双向滑动露出操作托盘与整行触发的列表行</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Dialog.gif" width="260" alt="AU.Dialog"><br><b><code>AU.Dialog</code></b> · <sub>动效 GIF</sub><br><sub>居中弹簧缩放模态对话框，支持渐变暗色遮罩与危险确认</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Drawer.gif" width="260" alt="AU.Drawer"><br><b><code>AU.Drawer</code></b> · <sub>动效 GIF</sub><br><sub>可拖拽调宽的边缘滑出模态抽屉，支持浮动卡片与页脚槽</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/BottomSheet.gif" width="260" alt="AU.BottomSheet"><br><b><code>AU.BottomSheet</code></b> · <sub>动效 GIF</sub><br><sub>支持 Peek / Half / Full 三段吸附停靠与手势拖放的底部面板</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ActionSheet.gif" width="260" alt="AU.ActionSheet"><br><b><code>AU.ActionSheet</code></b> · <sub>动效 GIF</sub><br><sub>底部弹出操作列表，内建图标、副标题、危险动作与取消按钮</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Popover.gif" width="260" alt="AU.Popover"><br><b><code>AU.Popover</code></b> · <sub>动效 GIF</sub><br><sub>锚点智能避让对齐与宽度先行的非线性弹簧变形气泡卡片</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/OverlayHost.png" width="260" alt="AU.OverlayHost"><br><b><code>AU.OverlayHost</code></b><br><sub>统一承载全局 <code>ToastManager</code> 与高位模态弹层的宿主管线容器</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/SplitView.gif" width="260" alt="AU.SplitView"><br><b><code>AU.SplitView</code></b> · <sub>动效 GIF</sub><br><sub>带悬停高亮胶囊手柄与双击复位的水平/垂直桌面分栏器</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ScrollView.gif" width="260" alt="AU.ScrollView"><br><b><code>AU.ScrollView</code></b> · <sub>动效 GIF</sub><br><sub>集成边缘渐隐与纤细自动淡出滚动条的通用滚动容器</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/ScrollBar.gif" width="260" alt="AU.ScrollBar"><br><b><code>AU.ScrollBar</code></b> · <sub>动效 GIF</sub><br><sub>静止隐身、滚动/悬停适度加宽变色的桌面级纤细滚动条</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ResponsiveGrid.gif" width="260" alt="AU.ResponsiveGrid"><br><b><code>AU.ResponsiveGrid</code></b> · <sub>动效 GIF</sub><br><sub>随视口断点宽度自动重算列数与间距的响应式栅格布局</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Carousel.gif" width="260" alt="AU.Carousel"><br><b><code>AU.Carousel</code></b> · <sub>动效 GIF</sub><br><sub>支持露边预览、翻页箭头与底部指示点的卡片轮播器</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/PageIndicator.gif" width="260" alt="AU.PageIndicator"><br><b><code>AU.PageIndicator</code></b> · <sub>动效 GIF</sub><br><sub>当前页圆点平滑伸展为胶囊的弹簧分页指示器</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/PinchZoomView.gif" width="260" alt="AU.PinchZoomView"><br><b><code>AU.PinchZoomView</code></b> · <sub>动效 GIF</sub><br><sub>支持双指捏合、滚轮缩放与快捷比例工具栏的画布缩放视口</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/PullToRefresh.gif" width="260" alt="AU.PullToRefresh"><br><b><code>AU.PullToRefresh</code></b> · <sub>动效 GIF</sub><br><sub>带蓄力阻尼胶囊与刷新加载环的下拉刷新容器</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/EmptyState.png" width="260" alt="AU.EmptyState"><br><b><code>AU.EmptyState</code></b><br><sub>规范化空状态占位页：图标徽章、说明文案与主/次级引导按钮</sub></td>
+    <td width="33%"></td>
+    <td width="33%"></td>
+  </tr>
+</table>
+
+### 5. Navigation 导航与工作台（13）
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/AppShell.gif" width="260" alt="AU.AppShell"><br><b><code>AU.AppShell</code></b> · <sub>动效 GIF</sub><br><sub>集成导航栏、页头、右侧可调检查器与底部状态栏的工作台壳层</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/NavigationRail.gif" width="260" alt="AU.NavigationRail"><br><b><code>AU.NavigationRail</code></b> · <sub>动效 GIF</sub><br><sub>支持展开/收起、分组标题、角标与弹簧指示条的桌面侧边导航栏</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/NavigationBar.gif" width="260" alt="AU.NavigationBar"><br><b><code>AU.NavigationBar</code></b> · <sub>动效 GIF</sub><br><sub>支持贴边与悬浮胶囊形态的响应式底部导航栏（含滑动选定）</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/TopAppBar.png" width="260" alt="AU.TopAppBar"><br><b><code>AU.TopAppBar</code></b><br><sub>Small / CenterAligned / Medium / Large 顶部应用栏</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/TabBar.gif" width="260" alt="AU.TabBar"><br><b><code>AU.TabBar</code></b> · <sub>动效 GIF</sub><br><sub>弹簧滑动下划线与分段胶囊双形态桌面多页签栏</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/TabButton.png" width="260" alt="AU.TabButton"><br><b><code>AU.TabButton</code></b><br><sub>支持图标、数字角标、未保存圆点及可关闭按钮的标签页按钮</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/BreadcrumbBar.png" width="260" alt="AU.BreadcrumbBar"><br><b><code>AU.BreadcrumbBar</code></b><br><sub>层级可点击面包屑路径栏，超长时自动省略收敛并展开历史菜单</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/CommandPalette.gif" width="260" alt="AU.CommandPalette"><br><b><code>AU.CommandPalette</code></b> · <sub>动效 GIF</sub><br><sub><code>Ctrl+K</code> 全局命令面板：实时模糊检索、分组与键盘高亮</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/PageStack.gif" width="260" alt="AU.PageStack"><br><b><code>AU.PageStack</code></b> · <sub>动效 GIF</sub><br><sub>弹簧推入/弹出与边缘左滑返回手势多层级页面栈</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/ListDetailPane.gif" width="260" alt="AU.ListDetailPane"><br><b><code>AU.ListDetailPane</code></b> · <sub>动效 GIF</sub><br><sub>宽屏双栏分屏、窄屏自动单栏推栈切换的 Master-Detail 容器</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/DataTable.gif" width="260" alt="AU.DataTable"><br><b><code>AU.DataTable</code></b> · <sub>动效 GIF</sub><br><sub>虚拟化桌面数据表：列头排序、单/多选、列宽拖动与等宽数字</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/TreeView.gif" width="260" alt="AU.TreeView"><br><b><code>AU.TreeView</code></b> · <sub>动效 GIF</sub><br><sub>基于 <code>StandardTreeModel</code> 的高速虚拟化树形视图，带缩进引导线</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/TreeViewDelegate.png" width="260" alt="AU.TreeViewDelegate"><br><b><code>AU.TreeViewDelegate</code></b><br><sub>树节点委托：旋转折叠箭头、引导线、图标、副标题与标签徽章</sub></td>
+    <td width="33%"></td>
+    <td width="33%"></td>
+  </tr>
+</table>
+
+### 6. Selection 选择器与菜单（13）
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/CheckBox.gif" width="260" alt="AU.CheckBox"><br><b><code>AU.CheckBox</code></b> · <sub>动效 GIF</sub><br><sub>三态（未选/半选/全选）复选框，弹簧矢量勾选与错误校验态</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/RadioButton.gif" width="260" alt="AU.RadioButton"><br><b><code>AU.RadioButton</code></b> · <sub>动效 GIF</sub><br><sub>带副标题说明、语义色调与弹性内圆点缩放的单选按钮</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Switch.gif" width="260" alt="AU.Switch"><br><b><code>AU.Switch</code></b> · <sub>动效 GIF</sub><br><sub>Apple HIG 弹簧滑块、内嵌对勾/关闭图标与同步 <code>loading</code> 态</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/Slider.gif" width="260" alt="AU.Slider"><br><b><code>AU.Slider</code></b> · <sub>动效 GIF</sub><br><sub>支持连续/离散刻度、双向居中与实时数值气泡的桌面滑杆</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/RangeSlider.gif" width="260" alt="AU.RangeSlider"><br><b><code>AU.RangeSlider</code></b> · <sub>动效 GIF</sub><br><sub>双滑块区间选择器，近距离手柄自动合并气泡防止重叠</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Tag.gif" width="260" alt="AU.Tag"><br><b><code>AU.Tag</code></b> · <sub>动效 GIF</sub><br><sub>集状态标签、可勾选筛选 Chip 与可关闭标签于一体的轻量组件</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/WheelPicker.gif" width="260" alt="AU.WheelPicker"><br><b><code>AU.WheelPicker</code></b> · <sub>动效 GIF</sub><br><sub>阻尼滚轮惯性吸附选择器，适用于时分或预设枚举挑选</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ColorPicker.gif" width="260" alt="AU.ColorPicker"><br><b><code>AU.ColorPicker</code></b> · <sub>动效 GIF</sub><br><sub>支持 HSV / HCT / RGB 切换、透明棋盘格与 WCAG 对比度徽章的取色板</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ColorWell.gif" width="260" alt="AU.ColorWell"><br><b><code>AU.ColorWell</code></b> · <sub>动效 GIF</sub><br><sub>色块触发按钮，点击按需懒加载弹出完整 <code>AU.ColorPicker</code> 浮层</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/Menu.gif" width="260" alt="AU.Menu"><br><b><code>AU.Menu</code></b> · <sub>动效 GIF</sub><br><sub>非线性宽高展开与高亮滑块跟踪的上下文/下拉菜单（支持子菜单）</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/MenuItem.png" width="260" alt="AU.MenuItem"><br><b><code>AU.MenuItem</code></b><br><sub>等宽图标对齐、右对齐快捷键提示、勾选态与危险红动作项</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/MenuSectionHeader.png" width="260" alt="AU.MenuSectionHeader"><br><b><code>AU.MenuSectionHeader</code></b><br><sub>菜单分组小标题，清晰区分菜单内各操作域</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/MenuSeparator.png" width="260" alt="AU.MenuSeparator"><br><b><code>AU.MenuSeparator</code></b><br><sub>菜单项之间的高对比度 1 物理像素水平分割线</sub></td>
+    <td width="33%"></td>
+    <td width="33%"></td>
+  </tr>
+</table>
+
+### 7. Text Inputs 文本输入与表单（10）
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/TextField.gif" width="260" alt="AU.TextField"><br><b><code>AU.TextField</code></b> · <sub>动效 GIF</sub><br><sub>前置/后置前后缀文本、一键清空、密文显隐切换与焦点光环</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/TextArea.png" width="260" alt="AU.TextArea"><br><b><code>AU.TextArea</code></b><br><sub>支持自动撑高、字数统计、只读等宽与错误校验态的多行输入框</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/ComboBox.gif" width="260" alt="AU.ComboBox"><br><b><code>AU.ComboBox</code></b> · <sub>动效 GIF</sub><br><sub>支持内置搜索筛选、多选标签与弹簧下拉列表的组合选择框</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/SpinBox.gif" width="260" alt="AU.SpinBox"><br><b><code>AU.SpinBox</code></b> · <sub>动效 GIF</sub><br><sub>整数步进输入框：支持单位后缀、等宽数字与鼠标拖拽微调</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/DoubleSpinBox.gif" width="260" alt="AU.DoubleSpinBox"><br><b><code>AU.DoubleSpinBox</code></b> · <sub>动效 GIF</sub><br><sub>高精度浮点步进器：Shift 10× / Ctrl 0.1× 修饰键与四则表达式解析</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/FormField.png" width="260" alt="AU.FormField"><br><b><code>AU.FormField</code></b><br><sub>表单字段包装器：必填标识、帮助/成功/警告/错误反馈联动与抖动提示</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/DateTimePicker.gif" width="260" alt="AU.DateTimePicker"><br><b><code>AU.DateTimePicker</code></b> · <sub>动效 GIF</sub><br><sub>懒加载日历月视图 + 时分滚轮联合选择器（Date / Time / DateTime）</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/KeySequenceInput.gif" width="260" alt="AU.KeySequenceInput"><br><b><code>AU.KeySequenceInput</code></b> · <sub>动效 GIF</sub><br><sub>交互式快捷键录制框，支持单键与多段 Chord 和弦录制</sub></td>
+    <td align="center" width="33%"><img src="docs/assets/components/Kbd.png" width="260" alt="AU.Kbd"><br><b><code>AU.Kbd</code></b><br><sub>自动拆分并渲染物理键盘快捷键帽（<code>Ctrl</code>+<code>Shift</code>+<code>P</code>）</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/assets/components/DropZone.gif" width="260" alt="AU.DropZone"><br><b><code>AU.DropZone</code></b> · <sub>动效 GIF</sub><br><sub>GPU SDF 动画虚线边框拖拽文件上传区，内置扩展名校验与回弹反馈</sub></td>
+    <td width="33%"></td>
+    <td width="33%"></td>
+  </tr>
+</table>
 
 ---
 
